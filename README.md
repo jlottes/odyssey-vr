@@ -41,7 +41,8 @@ Expect rough edges; "If something is wrong" below says what to do about them.
 
 ## Installing
 
-The mod is two files. Copy them into the game's folder, next to `ACOdyssey.exe`:
+**[Download the latest version](https://github.com/jlottes/odyssey-vr/releases)** (the zip under "Assets")
+and unpack it. The mod is two files. Copy them into the game's folder, next to `ACOdyssey.exe`:
 
 - `dxgi.dll`
 - `openxr_loader.dll`
@@ -94,7 +95,7 @@ slowdown ("Show the developer's tools" under *Debugging* in the menu switches th
 [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) is the map of the mod and says what was learned while
 building it, including what was tried and did not work.
 
-When you report a problem, attach `vrframework.log`. Look through it first: it says which headset you
+[Report a problem here](https://github.com/jlottes/odyssey-vr/issues). When you do, attach `vrframework.log`. Look through it first: it says which headset you
 use and which programs took the keyboard or mouse from the game.
 
 ## Building
