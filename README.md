@@ -59,7 +59,7 @@ In the game's own settings:
 | FPS limit | Off |
 | HDR | Off |
 | Depth of field | Off |
-| Anti-aliasing | Off (if edges look too jagged, try "Smooth jagged edges" in the mod's menu) |
+| Anti-aliasing | On (it works for both eyes; leave "Smooth jagged edges" in the mod's menu unticked then) |
 
 Start the headset's PC connection first, then the game. The game's window on the desktop shows
 the left eye; the mod sizes it to what the headset asks for, which can be larger than the screen.
