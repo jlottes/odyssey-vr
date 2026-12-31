@@ -1,0 +1,97 @@
+# Does the other eye's sky drift away from the game's eye's the longer a speed-up level stays on?
+# (the author's faults of 30 Nov were pictured about a minute after the last change of level.)
+# Both eyes' pictures 100, 1100 and 2600 frames after level 1 and then level 2 were switched on,
+# head tilted up: eyes<level>_<frames>_L / _R; compare_eyes.py reads them.
+log bench: settle
+wait 1300
+pitch 35
+wait 100
+set VR_SpeedUps 0
+wait 100
+twin 0
+wait 3
+shot eyes0_100_L
+twin 1
+wait 3
+shot eyes0_100_R
+twin 0
+wait 3
+set VR_SpeedUps 1
+wait 100
+twin 0
+wait 3
+shot eyes1_100_L
+twin 1
+wait 3
+shot eyes1_100_R
+twin 0
+wait 3
+wait 1000
+twin 0
+wait 3
+shot eyes1_1100_L
+twin 1
+wait 3
+shot eyes1_1100_R
+twin 0
+wait 3
+wait 1500
+twin 0
+wait 3
+shot eyes1_2600_L
+twin 1
+wait 3
+shot eyes1_2600_R
+twin 0
+wait 3
+set VR_SpeedUps 0
+wait 300
+twin 0
+wait 3
+shot eyes0_after1_L
+twin 1
+wait 3
+shot eyes0_after1_R
+twin 0
+wait 3
+set VR_SpeedUps 2
+wait 100
+twin 0
+wait 3
+shot eyes2_100_L
+twin 1
+wait 3
+shot eyes2_100_R
+twin 0
+wait 3
+wait 1000
+twin 0
+wait 3
+shot eyes2_1100_L
+twin 1
+wait 3
+shot eyes2_1100_R
+twin 0
+wait 3
+wait 1500
+twin 0
+wait 3
+shot eyes2_2600_L
+twin 1
+wait 3
+shot eyes2_2600_R
+twin 0
+wait 3
+set VR_SpeedUps 0
+wait 300
+twin 0
+wait 3
+shot eyes0_after2_L
+twin 1
+wait 3
+shot eyes0_after2_R
+twin 0
+wait 3
+pitch 0
+wait 30
+log bench: done

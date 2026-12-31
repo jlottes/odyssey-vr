@@ -1,0 +1,91 @@
+# Speed-ups level 5 against level 4 (26 Dec): the steps drawn one by one for the other eye leave
+# their settings selected. Start with run.ps1 -native -headset 2112x2304 (the size the author plays
+# at). Pictures of both eyes at each level, with the head level and turned (compare_shots.py:
+# l5_4a against l5_4b is what two pictures differ by with nothing changed); the card's time at
+# each level, twice in turn; then the profile at level 5 and at level 4 (cut the log at the
+# "profile at" lines and give each part to profile_table.py).
+log level5: settle
+wait 1300
+set VR_SpeedUps 4
+wait 120
+twin 0
+wait 3
+shot l5_4a_L
+twin 1
+wait 3
+shot l5_4a_R
+twin 0
+wait 120
+twin 0
+wait 3
+shot l5_4b_L
+twin 1
+wait 3
+shot l5_4b_R
+twin 0
+wait 3
+timing 1
+wait 60
+log level5: A begins (level 4)
+wait 1500
+log level5: A ends
+set VR_SpeedUps 5
+wait 120
+log level5: B begins (level 5)
+wait 1500
+log level5: B ends
+twin 0
+wait 3
+shot l5_5a_L
+twin 1
+wait 3
+shot l5_5a_R
+twin 0
+wait 3
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot l5_5up_L
+twin 1
+wait 3
+shot l5_5up_R
+twin 0
+wait 3
+set VR_SpeedUps 4
+wait 150
+twin 0
+wait 3
+shot l5_4up_L
+twin 1
+wait 3
+shot l5_4up_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+wait 150
+log level5: A again begins (level 4)
+wait 1200
+log level5: A again ends
+set VR_SpeedUps 5
+wait 120
+log level5: B again begins (level 5)
+wait 1200
+log level5: B again ends
+timing 0
+wait 30
+log level5: profile at level 5
+profile 1
+wait 750
+profile 0
+wait 30
+set VR_SpeedUps 4
+wait 120
+log level5: profile at level 4
+profile 1
+wait 750
+profile 0
+wait 60
+log level5: done

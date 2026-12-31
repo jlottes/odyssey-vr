@@ -1,0 +1,24 @@
+# Draws that draw nothing (26 Dec): what do they cost, and could the mod know a frame ahead that
+# a draw will be empty? Start with run.ps1 -native -headset 2112x2304 and the game's window in
+# front. The recorder of the indirect draws' counts (VR_FindFreeze) reports every 150 frames:
+# "FIND: COUNTS" and "FIND: EMPTY DRAWS" (how many draws three rules would leave out, and how
+# many of those wrongly). With the profile on as well, "EMPTY:" lines give the time of the
+# draws that drew nothing and of those that drew something. Slow while it runs.
+log empty: begins
+wait 200
+set VR_FindFreeze 1
+profile 1
+log empty: recorder and profile on, standing still
+wait 750
+profile 0
+log empty: recorder on, the camera turning
+mouse 4 0 600
+log empty: recorder on, walking forward and turning
+scan 17 1
+mouse 3 0 450
+scan 17 0
+log empty: recorder on, standing still again
+wait 150
+set VR_FindFreeze 0
+wait 60
+log empty: done

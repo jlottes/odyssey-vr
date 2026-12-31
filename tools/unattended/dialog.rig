@@ -1,0 +1,26 @@
+# The in-engine scene that follows the video at Manual Save 9 (10 Dec 2026): sky beside the people,
+# and the game's black bars above and below unless the mod leaves them out. Started by video.ps1
+# when the video begins (which lasts about 270 engine frames). Each eye's picture, one comparison
+# of everything the two eyes draw into, the drawing steps of two frames; then the window shows the
+# eye the mod adds, so that video.ps1's pictures of the window (-watch) are that eye's for the
+# rest of the scene (after about 100 s it rests on a close view with a choice waiting).
+#   vr_capture\scene_a_L / _R .bmp, twincmp<n>_*, frame_steps_<n>.txt
+log scene: seen from outside
+twin 0
+wait 330
+log scene: first pictures
+shot scene_a_L
+twin 1
+wait 3
+shot scene_a_R
+twin 0
+wait 3
+both
+wait 260
+log scene: the steps
+steps
+wait 300
+log scene: the window shows the added eye from here
+twin 1
+wait 5
+log scene: done

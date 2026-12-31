@@ -1,0 +1,66 @@
+# Speed-up levels 3, 4 in turn (make_bench.py); bench_table.py and compare_shots.py read the results.
+log bench: settle
+wait 1300
+timing 1
+twin 0
+wait 4
+shot eyes_L
+twin 1
+wait 2
+shot eyes_R
+wait 2
+shot eyes_R2
+set VR_SpeedUps 3
+wait 60
+shot same0_a
+wait 12
+shot same0_b
+wait 60
+log bench: level 3 begins
+wait 450
+log bench: level 3 ends
+shot sw1_from3_a
+set VR_SpeedUps 4
+wait 12
+shot sw1_to4_b
+wait 60
+log bench: level 4 begins
+wait 450
+log bench: level 4 ends
+shot sw2_from4_a
+set VR_SpeedUps 3
+wait 12
+shot sw2_to3_b
+wait 60
+log bench: level 3 begins
+wait 450
+log bench: level 3 ends
+shot sw3_from3_a
+set VR_SpeedUps 4
+wait 12
+shot sw3_to4_b
+wait 60
+log bench: level 4 begins
+wait 450
+log bench: level 4 ends
+shot sw4_from4_a
+set VR_SpeedUps 3
+wait 12
+shot sw4_to3_b
+wait 60
+log bench: level 3 begins
+wait 450
+log bench: level 3 ends
+shot sw5_from3_a
+set VR_SpeedUps 4
+wait 12
+shot sw5_to4_b
+wait 60
+log bench: level 4 begins
+wait 450
+log bench: level 4 ends
+set VR_SpeedUps 0
+twin 0
+timing 0
+wait 60
+log bench: done

@@ -1,0 +1,34 @@
+# Work repeated for the other eye that comes out the same in both (26 Dec): eight light
+# comparisons of everything the two eyes draw into ("compare: twin N is THE SAME ..." lines), then
+# one full one, which also writes the record of the repeated steps with what each reads and
+# writes (vr_capture\twin_uses_<n>.*: large files with it; the game is held up for some seconds).
+log same: begins
+wait 120
+log same: comparison 1
+both light
+wait 80
+log same: comparison 2
+both light
+wait 80
+log same: comparison 3
+both light
+wait 80
+log same: comparison 4
+both light
+wait 80
+log same: comparison 5
+both light
+wait 80
+log same: comparison 6
+both light
+wait 80
+log same: comparison 7
+both light
+wait 80
+log same: comparison 8
+both light
+wait 80
+log same: the full comparison
+both
+wait 200
+log same: done

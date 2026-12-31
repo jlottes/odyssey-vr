@@ -1,0 +1,45 @@
+# 30 Dec 2026: what a picture of its own for each eye could save (the columns on each eye's inner side, a fifth
+# of each picture, that only the other eye is shown). Three ways in turn, rows left out in all:
+#   wide 2624: as in play.
+#   one eye 2112: the view as wide as one eye's, nothing drawn for no one (fewer pixels and fewer things).
+#   wide 2112: the wide view with as many pixels as the second (fewer pixels only).
+# The time between "from" and "to" over the engine frames between them. Needs VR_NativePicture on and run.ps1 -native.
+set VR_TrimRows 1
+set VR_NativePicture 1
+one_eye 0
+wait 90
+log width: wide 2624 A from
+wait 260
+log width: wide 2624 A to
+one_eye 1
+wait 90
+log width: one eye 2112 A from
+wait 260
+log width: one eye 2112 A to
+set VR_NativePicture 0
+one_eye 0
+wait 90
+log width: wide 2112 A from
+wait 260
+log width: wide 2112 A to
+set VR_NativePicture 1
+one_eye 0
+wait 90
+log width: wide 2624 B from
+wait 260
+log width: wide 2624 B to
+one_eye 1
+wait 90
+log width: one eye 2112 B from
+wait 260
+log width: one eye 2112 B to
+set VR_NativePicture 0
+one_eye 0
+wait 90
+log width: wide 2112 B from
+wait 260
+log width: wide 2112 B to
+set VR_NativePicture 1
+one_eye 0
+wait 60
+log width: done

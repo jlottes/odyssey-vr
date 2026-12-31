@@ -1,0 +1,35 @@
+# Do the two eyes draw the same amount? (26 Dec: some steps cost several times more in the other
+# eye.) Start with run.ps1 -native -headset 2112x2304. First the card's time with "culling per
+# eye" on and off; then the recorder of the indirect draws' counts ("FIND: COUNTS" lines in the
+# log, one table every 150 frames; slow while it runs), with culling per eye on, then off.
+log counts: settle
+wait 1300
+timing 1
+wait 60
+log counts: A begins (culling per eye on, as in play)
+wait 1200
+log counts: A ends
+set VR_CullingPerEye 0
+wait 120
+log counts: B begins (culling per eye off)
+wait 1200
+log counts: B ends
+shot counts_cull_off
+wait 30
+set VR_CullingPerEye 1
+wait 120
+log counts: A again begins
+wait 900
+log counts: A again ends
+timing 0
+wait 30
+set VR_FindFreeze 1
+log counts: recorder on, culling per eye on
+wait 460
+set VR_CullingPerEye 0
+log counts: recorder on, culling per eye off
+wait 460
+set VR_CullingPerEye 1
+set VR_FindFreeze 0
+wait 60
+log counts: done

@@ -1,0 +1,159 @@
+# The speed-ups one by one (the boxes under Advanced), each switched off by itself, with all on in between.
+# Load a save, press F3 (the photo mode: nothing moves), then start this; tools\unattended\speedups_report.py reads it.
+pitch 8
+wait 200
+twin 0
+wait 3
+shot su_all0_L
+wait 3
+twin 1
+wait 3
+shot su_all0_R
+wait 3
+twin 0
+log SU clouds off
+set VR_CloudsOnce 0
+wait 240
+twin 0
+wait 3
+shot su_clouds_L
+wait 3
+twin 1
+wait 3
+shot su_clouds_R
+wait 3
+twin 0
+set VR_CloudsOnce 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all1_L
+wait 3
+twin 1
+wait 3
+shot su_all1_R
+wait 3
+twin 0
+log SU fog off
+set VR_FogOnce 0
+wait 240
+twin 0
+wait 3
+shot su_fog_L
+wait 3
+twin 1
+wait 3
+shot su_fog_R
+wait 3
+twin 0
+set VR_FogOnce 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all2_L
+wait 3
+twin 1
+wait 3
+shot su_all2_R
+wait 3
+twin 0
+log SU sides off
+set VR_LeaveOutSides 0
+wait 240
+twin 0
+wait 3
+shot su_sides_L
+wait 3
+twin 1
+wait 3
+shot su_sides_R
+wait 3
+twin 0
+set VR_LeaveOutSides 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all3_L
+wait 3
+twin 1
+wait 3
+shot su_all3_R
+wait 3
+twin 0
+log SU top off
+set VR_TrimRows 0
+wait 240
+twin 0
+wait 3
+shot su_top_L
+wait 3
+twin 1
+wait 3
+shot su_top_R
+wait 3
+twin 0
+set VR_TrimRows 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all4_L
+wait 3
+twin 1
+wait 3
+shot su_all4_R
+wait 3
+twin 0
+log SU setup off
+set VR_LessSettingUp 0
+wait 240
+twin 0
+wait 3
+shot su_setup_L
+wait 3
+twin 1
+wait 3
+shot su_setup_R
+wait 3
+twin 0
+set VR_LessSettingUp 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all5_L
+wait 3
+twin 1
+wait 3
+shot su_all5_R
+wait 3
+twin 0
+log SU none off
+set VR_UseSpeedUps 0
+wait 240
+twin 0
+wait 3
+shot su_none_L
+wait 3
+twin 1
+wait 3
+shot su_none_R
+wait 3
+twin 0
+set VR_UseSpeedUps 1
+log SU all on
+wait 240
+twin 0
+wait 3
+shot su_all6_L
+wait 3
+twin 1
+wait 3
+shot su_all6_R
+wait 3
+twin 0
+pitch 0
+log SU done

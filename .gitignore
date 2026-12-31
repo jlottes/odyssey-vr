@@ -535,3 +535,6 @@ FodyWeavers.xsd
 build/
 
 artifact/*
+
+build_output.txt
+out/

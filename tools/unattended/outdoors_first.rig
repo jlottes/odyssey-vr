@@ -1,0 +1,9 @@
+# 29 Dec 2026, for sun_glare.rig: outdoors first, looking at open country, so that anything of the
+# other eye's that is not drawn again keeps sky in its left strip; then the volcano save is loaded.
+log outdoors: begins
+twin 1
+wait 100
+shot out_R
+twin 0
+wait 10
+log outdoors: done

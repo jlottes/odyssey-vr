@@ -1,0 +1,64 @@
+# Does the far right of the other eye's sky flicker at level 4? (30 Nov.) Twelve pictures of the
+# other eye three frames apart at level 3 and at level 4, head tilted up: flick<level>_<n>.bmp;
+# flicker.py reads them.
+log bench: settle
+wait 1300
+pitch 35
+twin 1
+set VR_SpeedUps 3
+wait 600
+shot flick3_00
+wait 2
+shot flick3_01
+wait 2
+shot flick3_02
+wait 2
+shot flick3_03
+wait 2
+shot flick3_04
+wait 2
+shot flick3_05
+wait 2
+shot flick3_06
+wait 2
+shot flick3_07
+wait 2
+shot flick3_08
+wait 2
+shot flick3_09
+wait 2
+shot flick3_10
+wait 2
+shot flick3_11
+wait 2
+set VR_SpeedUps 4
+wait 600
+shot flick4_00
+wait 2
+shot flick4_01
+wait 2
+shot flick4_02
+wait 2
+shot flick4_03
+wait 2
+shot flick4_04
+wait 2
+shot flick4_05
+wait 2
+shot flick4_06
+wait 2
+shot flick4_07
+wait 2
+shot flick4_08
+wait 2
+shot flick4_09
+wait 2
+shot flick4_10
+wait 2
+shot flick4_11
+wait 2
+set VR_SpeedUps 0
+twin 0
+pitch 0
+wait 30
+log bench: done

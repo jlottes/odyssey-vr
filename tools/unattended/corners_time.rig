@@ -1,0 +1,71 @@
+# The corners the lenses hide: the time a frame takes, off / kept empty only (c1) / as in play (c2) in turn. F3 first, two minutes after loading.
+set VR_LeaveOutCorners 1
+corners 0
+yaw 40
+pitch 0
+wait 100
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 1
+wait 45
+log ST c1_40 begin
+wait 200
+log ST c1_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 2
+wait 45
+log ST c2_40 begin
+wait 200
+log ST c2_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 1
+wait 45
+log ST c1_40 begin
+wait 200
+log ST c1_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 2
+wait 45
+log ST c2_40 begin
+wait 200
+log ST c2_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 1
+wait 45
+log ST c1_40 begin
+wait 200
+log ST c1_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 2
+wait 45
+log ST c2_40 begin
+wait 200
+log ST c2_40 end
+corners 0
+wait 45
+log ST b40 begin
+wait 200
+log ST b40 end
+corners 2
+log done

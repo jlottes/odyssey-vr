@@ -1,0 +1,42 @@
+# 29 Dec 2026: "clouds at the edge of the image can be initially black (unlit), until i look
+# at them". At a quick save of 29 Dec 00:56. The simulated head looks straight on, then turns to
+# parts of the sky not looked at yet; a picture straight away and one after the new part has been
+# in view for a while, and what the clouds' steps are given (tools\analysis\cloud_tiles.py).
+log clouds: begins
+wait 400
+clouds 901
+shot clouds_ahead
+wait 60
+pitch 30
+wait 4
+shot clouds_up_early
+wait 30
+clouds 902
+wait 150
+shot clouds_up_late
+wait 4
+yaw 70
+wait 4
+shot clouds_left_early
+wait 180
+shot clouds_left_late
+wait 4
+yaw -70
+wait 4
+shot clouds_right_early
+wait 30
+clouds 903
+wait 150
+shot clouds_right_late
+wait 4
+yaw 160
+wait 4
+shot clouds_back_early
+wait 180
+shot clouds_back_late
+wait 4
+yaw 0
+pitch 0
+wait 60
+log clouds: done
+

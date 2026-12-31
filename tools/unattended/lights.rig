@@ -1,0 +1,19 @@
+# 13 Dec 2026: Manual Save 12 (a cave at night; the shine on the character's metal was
+# missing in the right eye). Both eyes of one frame, four times, the camera turned a little
+# between. For tools\analysis\light_classes.py and eye_faults.py.
+log lights: settle
+wait 900
+both
+wait 300
+both
+wait 300
+mouse 10 0 10
+wait 120
+both
+wait 300
+mouse -20 0 10
+wait 120
+both
+wait 300
+log lights: done
+off

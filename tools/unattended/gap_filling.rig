@@ -1,0 +1,47 @@
+# 26 Dec 2026: Quick Save 1 of 16:03 (Attika, a hall with red walls; camera 942.5, 1400.6,
+# 281.7). With the game's camera tilted up by 160 a wall behind a fence at the foot of a far
+# window shows only through a level gap a few rows high, and was black in both eyes: the game's
+# filling of gaps in its depth pyramid (SceneTwin.cpp, "the depth pyramid's gap filling").
+# Both eyes of one frame the mod's way (gaps above and below not filled), with the filling left
+# to the game, and the mod's way again, for tools\analysis\eye_faults.py; then the graphics card's time each way.
+log gap filling: settle
+wait 600
+mouse 0 -8 20
+wait 300
+log gap filling: 1, the mod's way
+both
+wait 300
+set VR_CullingGapsSidewaysOnly 0
+wait 300
+log gap filling: 2, the filling left to the game (as before 26 Dec)
+both
+wait 300
+set VR_CullingGapsSidewaysOnly 1
+wait 300
+log gap filling: 3, the mod's way again
+both
+wait 300
+timing 1
+wait 60
+log gap filling: A begins (the mod's way)
+wait 1500
+log gap filling: A ends
+set VR_CullingGapsSidewaysOnly 0
+wait 120
+log gap filling: B begins (left to the game)
+wait 1500
+log gap filling: B ends
+set VR_CullingGapsSidewaysOnly 1
+wait 120
+log gap filling: C begins (the mod's way)
+wait 1500
+log gap filling: C ends
+set VR_CullingGapsSidewaysOnly 0
+wait 120
+log gap filling: D begins (left to the game)
+wait 1500
+log gap filling: D ends
+set VR_CullingGapsSidewaysOnly 1
+timing 0
+wait 60
+log gap filling: done

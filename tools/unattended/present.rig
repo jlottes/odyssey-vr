@@ -1,0 +1,29 @@
+# 13 Dec 2026: the present day (Manual Save 13, outside the Animus). The game's camera is
+# turned all the way round, then up and down, to see whether the world stays in the headset
+# where the game draws little (the log: "a world drawn with the camera that sees 1,200 m").
+log present: settle
+wait 600
+log present: turning
+mouse 40 0 40
+wait 120
+mouse 40 0 40
+wait 120
+mouse 40 0 40
+wait 120
+mouse 40 0 40
+wait 120
+mouse 40 0 40
+wait 120
+mouse 40 0 40
+wait 120
+log present: down and up
+mouse 0 40 30
+wait 180
+mouse 0 -40 60
+wait 180
+mouse 0 40 30
+wait 120
+both
+wait 300
+log present: done
+off

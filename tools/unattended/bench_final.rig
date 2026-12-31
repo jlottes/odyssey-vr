@@ -1,0 +1,64 @@
+# The headline figures: full width and narrower render, with no speed-ups and with all of them,
+# each twice in turn. Also two pictures two frames apart, the game's own eye and the other eye
+# (eyes_L, eyes_R): if "twin 1" really shows the other eye they differ far more than two
+# pictures of one eye do.
+log bench: settle
+wait 1300
+twin 0
+wait 4
+shot eyes_L
+twin 1
+wait 2
+shot eyes_R
+wait 2
+shot eyes_R2
+wait 30
+set VR_SpeedUps 0
+wait 60
+log bench: full width, no speed-ups begins
+wait 450
+log bench: full width, no speed-ups ends
+set VR_SpeedUps 4
+wait 60
+log bench: full width, all speed-ups begins
+wait 450
+log bench: full width, all speed-ups ends
+set VR_SpeedUps 0
+set VR_NativeWidth 1
+wait 500
+log bench: narrower, no speed-ups begins
+wait 450
+log bench: narrower, no speed-ups ends
+shot narrow_from0_a
+set VR_SpeedUps 4
+wait 12
+shot narrow_to4_b
+wait 60
+log bench: narrower, all speed-ups begins
+wait 450
+log bench: narrower, all speed-ups ends
+set VR_SpeedUps 0
+wait 60
+log bench: narrower, no speed-ups begins
+wait 450
+log bench: narrower, no speed-ups ends
+set VR_SpeedUps 4
+wait 60
+log bench: narrower, all speed-ups begins
+wait 450
+log bench: narrower, all speed-ups ends
+set VR_SpeedUps 0
+set VR_NativeWidth 0
+wait 500
+log bench: full width, no speed-ups begins
+wait 450
+log bench: full width, no speed-ups ends
+set VR_SpeedUps 4
+wait 60
+log bench: full width, all speed-ups begins
+wait 450
+log bench: full width, all speed-ups ends
+set VR_SpeedUps 0
+twin 0
+wait 60
+log bench: done

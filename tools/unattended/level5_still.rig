@@ -1,0 +1,73 @@
+# Speed-ups level 5 against level 4 with the scene standing still: press F3 in the game first (its
+# photo mode: nothing moves, so two pictures of an eye can be compared pixel by pixel), then start
+# this. st_4a against st_4b is what two pictures differ by with nothing changed; st_5a and st_5b
+# against st_4a is what level 5 changes (compare_shots.py). "both" writes the comparison of
+# everything the two eyes draw into, once at each level (large files in vr_capture: twincmp*).
+log still: begins
+set VR_SpeedUps 4
+wait 240
+twin 0
+wait 3
+shot st_4a_L
+twin 1
+wait 3
+shot st_4a_R
+twin 0
+wait 60
+twin 0
+wait 3
+shot st_4b_L
+twin 1
+wait 3
+shot st_4b_R
+twin 0
+wait 3
+log still: comparison at level 4
+both
+wait 200
+set VR_SpeedUps 5
+wait 240
+twin 0
+wait 3
+shot st_5a_L
+twin 1
+wait 3
+shot st_5a_R
+twin 0
+wait 60
+twin 0
+wait 3
+shot st_5b_L
+twin 1
+wait 3
+shot st_5b_R
+twin 0
+wait 3
+log still: comparison at level 5
+both
+wait 200
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot st_5up_L
+twin 1
+wait 3
+shot st_5up_R
+twin 0
+wait 3
+set VR_SpeedUps 4
+wait 240
+twin 0
+wait 3
+shot st_4up_L
+twin 1
+wait 3
+shot st_4up_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+wait 60
+log still: done

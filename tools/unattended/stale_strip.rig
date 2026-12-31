@@ -1,0 +1,10 @@
+# 29 Dec 2026: does the part of the other eye's pictures that is left out get drawn again in the
+# one frame in 32 that should be whole? The head turns, far more than 32 frames go by, and
+# everything both eyes draw into is saved: what is left of the edge should then be of the view now.
+log strip: begins
+yaw 40
+pitch 15
+wait 200
+both
+wait 420
+log strip: done

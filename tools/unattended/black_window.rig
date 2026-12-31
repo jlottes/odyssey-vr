@@ -1,0 +1,32 @@
+# 26 Dec 2026: Quick Save 1 of 16:03 (Attika, a hall with red walls; camera 942.5, 1400.6,
+# 281.7): a strip at the foot of a far window is black in BOTH eyes (in each eye's depth, never
+# drawn into its colour pictures). Both eyes of one frame at the settings of play, twice,
+# then with the speed-ups at 3 and at 0, then with the other eye's culling left as the game's
+# eye's. For tools\analysis\eye_faults.py: do the game's eye's holes change with any of it?
+log black window: settle
+wait 600
+log black window: 1, as in play (level 5)
+both
+wait 300
+log black window: 2, the same again
+both
+wait 300
+set VR_SpeedUps 3
+wait 300
+log black window: 3, speed-ups at 3
+both
+wait 300
+set VR_SpeedUps 0
+wait 300
+log black window: 4, speed-ups at 0
+both
+wait 300
+set VR_SpeedUps 5
+set VR_CullingPerEye 0
+wait 300
+log black window: 5, level 5, the other eye's culling as the game's eye's
+both
+wait 300
+set VR_CullingPerEye 1
+wait 120
+log black window: done

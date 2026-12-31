@@ -1,0 +1,21 @@
+# The most that pictures holding only the shown part could give: start with
+# run.ps1 -native -headset 1699x1931 (the picture is then 2112 x 2304, the part of 2624 x 2752
+# that an eye is shown under Virtual Desktop) and draw all of it (level 3, the narrower render
+# off). Compare with card_a.rig's stretches A and B at the same place.
+log card: settle
+wait 1300
+timing 1
+set VR_SpeedUps 3
+set VR_NativeWidth 0
+wait 120
+log card: C begins (2112 x 2304, all of it drawn)
+wait 1800
+log card: C ends
+set VR_SpeedUps 4
+set VR_NativeWidth 1
+wait 60
+shot card_c
+wait 30
+timing 0
+wait 30
+log card: done

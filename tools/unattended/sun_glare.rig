@@ -1,0 +1,37 @@
+# 29 Dec 2026: the author, inside the volcano: "a strange glow at the edge of the right eye, sometimes".
+# A quick save of 29 Dec 01:59. First everything both eyes draw into, looking as the save looks,
+# then the right eye with the head turned step by step, so that the sun's place goes across the
+# picture's left edge. tools\analysis\sun_glare.py works the game's sun test out again from the set.
+log sun: begins
+wait 300
+both
+wait 420
+twin 0
+wait 3
+shot sun_0_L
+twin 1
+wait 3
+shot sun_0_R
+yaw -30
+wait 40
+shot sun_m30_R
+yaw -20
+wait 40
+shot sun_m20_R
+yaw -10
+wait 40
+shot sun_m10_R
+yaw 10
+wait 40
+shot sun_p10_R
+yaw 20
+wait 40
+shot sun_p20_R
+yaw 30
+wait 40
+shot sun_p30_R
+twin 0
+wait 4
+yaw 0
+wait 30
+log sun: done

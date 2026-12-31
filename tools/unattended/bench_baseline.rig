@@ -1,0 +1,13 @@
+# A measurement with nothing changed, twice over, to see how much two equal stretches differ.
+# (wait counts the game's frames: 1300 is about half a minute.)
+log bench: settle
+wait 400
+timing 1
+log bench: A begins
+wait 1300
+log bench: A ends, B begins
+wait 1300
+log bench: B ends
+timing 0
+wait 60
+log bench: done

@@ -1,0 +1,16 @@
+# Three stretches with nothing changed, after the scene has settled (bench_table.py reads them).
+log bench: settle
+wait 1300
+log bench: plain begins
+wait 450
+log bench: plain ends
+wait 10
+log bench: plain begins
+wait 450
+log bench: plain ends
+wait 10
+log bench: plain begins
+wait 450
+log bench: plain ends
+wait 30
+log bench: done

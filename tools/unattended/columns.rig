@@ -1,0 +1,84 @@
+# 30 Dec 2026: the columns on the game eye's inner side left out of its colour pictures (VR_TrimColumns), off and on in turn.
+# Speed: the time between "from" and "to" over the engine frames between them. Pictures: both eyes, off and on; they must
+# agree in the part each eye is shown, and be as bright. Eight pictures in quick succession with it on: does the sky flicker?
+set VR_TrimRows 1
+set VR_NativePicture 1
+set VR_TrimColumns 0
+wait 60
+set VR_TrimColumns 0
+wait 40
+log columns: off A from
+wait 170
+log columns: off A to
+twin 0
+wait 6
+shot col_off_left
+wait 6
+twin 1
+wait 6
+shot col_off_right
+wait 6
+twin 0
+set VR_TrimColumns 1
+wait 40
+log columns: on A from
+wait 170
+log columns: on A to
+twin 0
+wait 6
+shot col_on_left
+wait 6
+twin 1
+wait 6
+shot col_on_right
+wait 6
+shot col_run_0
+wait 7
+shot col_run_1
+wait 7
+shot col_run_2
+wait 7
+shot col_run_3
+wait 7
+shot col_run_4
+wait 7
+shot col_run_5
+wait 7
+shot col_run_6
+wait 7
+shot col_run_7
+wait 7
+twin 0
+set VR_TrimColumns 0
+wait 40
+log columns: off B from
+wait 170
+log columns: off B to
+set VR_TrimColumns 1
+wait 40
+log columns: on B from
+wait 170
+log columns: on B to
+set VR_TrimColumns 0
+wait 40
+log columns: off C from
+wait 170
+log columns: off C to
+set VR_TrimColumns 1
+wait 40
+log columns: on C from
+wait 170
+log columns: on C to
+set VR_TrimColumns 0
+wait 40
+log columns: off D from
+wait 170
+log columns: off D to
+set VR_TrimColumns 1
+wait 40
+log columns: on D from
+wait 170
+log columns: on D to
+set VR_TrimColumns 0
+wait 10
+log columns: done

@@ -1,4 +1,10 @@
 #include "EngineRendererModule.h"
+#include <atomic>
+#include "EngineCameraModule.h"
+#include "TestRig.h"
+#include "HudCalibration.h"
+#include <ModConfig.h>
+#include <ModSettings.h>
 #include "memory/offsets.h"
 #include <mods/VR.hpp>
 #include <safetyhook/easy.hpp>
@@ -14,11 +20,15 @@ void EngineRendererModule::InstallHooks()
 {
     spdlog::info("Installing EngineRendererModule hooks");
     auto task_fn_addr = memory::on_task_fn_addr();
-    m_taskHook       = safetyhook::create_inline((void*)task_fn_addr, (void*)&EngineRendererModule::on_task);
+    if (task_fn_addr != 0) { // (0: not found in this version of the game)
+        m_taskHook = safetyhook::create_inline((void*)task_fn_addr, (void*)&EngineRendererModule::on_task);
+    }
     if (!m_taskHook) {
         spdlog::error("Failed to hook task");
     }
 }
+
+static std::atomic<bool> s_node_sync_was_on{ false };
 
 uintptr_t original_on_task(uintptr_t a1) {
 
@@ -51,12 +61,36 @@ uintptr_t EngineRendererModule::on_task(uintptr_t a1)
             vr->m_engine_frame_count++;
             g_framework->enable_engine_thread();
             g_framework->run_imgui_frame(false);
+            TestRig::on_engine_frame(vr->m_engine_frame_count);
+            HudCalibration::tick_burst(g_framework->is_drawing_ui());
+            // Menus, map, title screen etc.: show the game on an anchored flat screen instead of
+            // head-locked stereo. Decided once per engine frame, before the VR mod records it.
+            // The scene the game shows while a save loads goes there too (1 Dec): it is drawn with a
+            // camera of the game's own, not the headset's.
+            // And a video the game plays in place of a scene (4 Dec): nothing of the world is drawn.
+            const bool loading = EngineCameraModule::MainCameraMissing();
+            const bool video   = EngineCameraModule::NothingDrawn();
+            // And, if the player wants it, the game's dialogs and cut-scenes (28 Dec).
+            const bool scene   = EngineCameraModule::SceneOnScreen();
+            ModSettings::g_internalSettings.showQuadDisplay =
+                scene || (ModSettings::g_mod_settings.anchoredMenus && (EngineCameraModule::IsShowingUi() || loading || video));
             vr->update_hmd_state(vr->m_engine_frame_count);
+            EngineCameraModule::UpdateUiViewport();
             vr->m_render_frame_count = vr->m_engine_frame_count - 1;
             vr->on_begin_rendering(vr->m_render_frame_count);
         }
     } else if(pViewPreRender && pViewPreRender == a1) {
         vr->m_presenter_frame_count = vr->m_render_frame_count;
     }
-    return original_on_task(a1);
+    const auto result = original_on_task(a1);
+    // Camera sync experiment (mode 4): re-apply the head rotation to the camera node after every
+    // engine task, so whichever task just updated the camera is followed by the correction.
+    if (ModSettings::g_mod_settings.cameraSyncMode == 5) {
+        EngineCameraModule::SyncCameraMatrices();
+    }
+    if (ModSettings::g_mod_settings.cameraSyncMode == 4 || s_node_sync_was_on) {
+        s_node_sync_was_on = ModSettings::g_mod_settings.cameraSyncMode == 4;
+        EngineCameraModule::SyncCameraNodes();
+    }
+    return result;
 }

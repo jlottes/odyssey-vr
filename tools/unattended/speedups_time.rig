@@ -1,0 +1,68 @@
+# What each speed-up is worth: each off by itself for 200 frames, all on in between. F3 (photo mode) first.
+# tools\unattended\speedups_time.py reads the log.
+pitch 0
+wait 120
+log ST all begin
+wait 200
+log ST all end
+set VR_CloudsOnce 0
+wait 70
+log ST clouds begin
+wait 200
+log ST clouds end
+set VR_CloudsOnce 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+set VR_FogOnce 0
+wait 70
+log ST fog begin
+wait 200
+log ST fog end
+set VR_FogOnce 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+set VR_LeaveOutSides 0
+wait 70
+log ST sides begin
+wait 200
+log ST sides end
+set VR_LeaveOutSides 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+set VR_TrimRows 0
+wait 70
+log ST top begin
+wait 200
+log ST top end
+set VR_TrimRows 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+set VR_LessSettingUp 0
+wait 70
+log ST setup begin
+wait 200
+log ST setup end
+set VR_LessSettingUp 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+set VR_UseSpeedUps 0
+wait 70
+log ST none begin
+wait 200
+log ST none end
+set VR_UseSpeedUps 1
+wait 70
+log ST all begin
+wait 200
+log ST all end
+log done

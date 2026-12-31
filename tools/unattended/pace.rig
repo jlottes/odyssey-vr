@@ -1,0 +1,35 @@
+# The pace of the game's frames with the aiming dot's detector reading pixels back in each of its
+# three ways (aimread, see TestRig.h), and then the aiming dot itself with the bow aimed.
+# Read in the log: the "[SceneTwin] pace:" lines between the "pace:" marks below (one every 600
+# frames; the second one after a mark lies wholly inside its stretch), the "[Reticle]" lines and
+# "[ACOdyssey] the aiming dot is drawn ...". Pictures: vr_capture\aimdot_on.bmp, aimdot_off.bmp.
+log pace: settle
+wait 900
+aimread 0
+log pace: way 0 begins (every frame, the patch copied a frame earlier)
+wait 1500
+log pace: way 0 ends
+aimread 1
+log pace: way 1 begins (every second frame, at once: as until 26 Dec)
+wait 1500
+log pace: way 1 ends
+aimread 2
+log pace: way 2 begins (no reading at all)
+wait 1500
+log pace: way 2 ends
+aimread 0
+log pace: way 0 again begins
+wait 1500
+log pace: way 0 again ends
+log pace: the bow is aimed
+rmb 1
+wait 200
+shot aimdot_on
+wait 30
+patch
+wait 100
+rmb 0
+wait 200
+shot aimdot_off
+wait 30
+log pace: done

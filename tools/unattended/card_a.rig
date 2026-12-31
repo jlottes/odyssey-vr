@@ -1,0 +1,30 @@
+# Where the graphics card's time goes at the size the author plays at (start with
+# run.ps1 -native -headset 2112x2304): as in play (speed-ups level 4: the parts no eye is shown
+# are not drawn), with those parts drawn (level 3), then the profile of both eyes
+# (profile_table.py). card_c.rig is the other half.
+log card: settle
+wait 1300
+timing 1
+wait 60
+log card: A begins (level 4, as in play)
+wait 1800
+log card: A ends
+set VR_SpeedUps 3
+wait 120
+log card: B begins (level 3: the whole picture drawn)
+wait 1800
+log card: B ends
+set VR_SpeedUps 4
+wait 120
+log card: A again begins
+wait 1200
+log card: A again ends
+shot card_a
+wait 30
+timing 0
+wait 30
+profile 1
+wait 750
+profile 0
+wait 60
+log card: done

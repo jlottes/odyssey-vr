@@ -1,0 +1,36 @@
+# The reticle detector, tried with the bow aimed (right mouse button held) and with the eagle
+# (V): the log's "[Reticle]" lines, and the patches it looked at (vr_capture\reticle_patch_<n>.bin).
+log reticle: settle
+wait 900
+patch
+wait 20
+log reticle: the bow is aimed
+rmb 1
+wait 150
+patch
+wait 100
+rmb 0
+wait 150
+patch
+wait 20
+log reticle: the eagle
+scan 47 1
+wait 4
+scan 47 0
+wait 400
+patch
+wait 100
+log reticle: the eagle, hovering
+rmb 1
+wait 200
+patch
+wait 60
+rmb 0
+wait 100
+scan 47 1
+wait 4
+scan 47 0
+wait 300
+patch
+wait 20
+log reticle: done

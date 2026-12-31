@@ -1,0 +1,6 @@
+# A record of every drawing step of two frames at the test place (vr_capturerame_steps_<n>.txt).
+log steps: settle
+wait 1300
+steps
+wait 400
+log steps: done

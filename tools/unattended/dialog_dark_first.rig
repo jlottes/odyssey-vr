@@ -1,0 +1,20 @@
+# The right eye very dark in the first view of a dialog (see dialog_dark.rig): that view lasts
+# only about two seconds (53 frames in the run of 28 Dec), the test rig looks for its trigger
+# file only every 30 frames, and a full comparison is made 45 frames after it is asked for (the
+# records it takes on the way). So a script started when the log shows the dialog comes too late.
+# This one is started BEFORE "E" is pressed (dialog_dark.ps1 -armFrom N -pressAfter 700): it
+# asks for the comparison at once, the key is pressed about 25 frames later, and the comparison
+# falls about 20 frames into the first view; then each eye's finished picture.
+#   vr_capture\twincmp<n>_*, first_R.bmp, first_L.bmp
+log dialog: armed
+twin 0
+log dialog: the comparison in the first view
+both
+wait 48
+twin 1
+wait 3
+shot first_R
+twin 0
+wait 3
+shot first_L
+log dialog: done

@@ -6,7 +6,8 @@ project(
   LANGUAGES C CXX
 )
 
-set(GAME_TARGETS Odyssey Origins Valhalla Mirage)
+option(ANVIL_DEPLOY_TO_GAME "Copy the built DLL into the game folder after building" OFF)
+set(GAME_TARGETS Odyssey)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -147,12 +148,14 @@ function(configure_game_target GAME_TARGET)
       ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${TARGET_NAME}> ${CMAKE_CURRENT_SOURCE_DIR}/artifact/Mod${BUILD_NAME}/${GAME_ARTIFACT_DIR}
   )
 
-  add_custom_command(
-    TARGET ${TARGET_NAME}
-    POST_BUILD
-    COMMAND
-      ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${TARGET_NAME}> "${GAME_STEAM_PATH}\\$<TARGET_FILE_NAME:${TARGET_NAME}>"
-  )
+  if(ANVIL_DEPLOY_TO_GAME)
+    add_custom_command(
+      TARGET ${TARGET_NAME}
+      POST_BUILD
+      COMMAND
+        ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${TARGET_NAME}> "${GAME_STEAM_PATH}\\$<TARGET_FILE_NAME:${TARGET_NAME}>"
+    )
+  endif()
 
   set_property(
     TARGET ${TARGET_NAME}

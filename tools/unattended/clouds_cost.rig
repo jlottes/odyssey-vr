@@ -1,0 +1,46 @@
+# 29 Dec 2026: what the clouds' own view (VR_CloudWholeView) costs: looking up at the sky, in turn
+# with it off and on, four times. Read with bench_table.py <log>.
+pitch 30
+wait 200
+set VR_CloudWholeView 0
+wait 40
+log bench: as the game has it begins
+wait 260
+log bench: as the game has it ends
+set VR_CloudWholeView 1
+wait 40
+log bench: whole view begins
+wait 260
+log bench: whole view ends
+set VR_CloudWholeView 0
+wait 40
+log bench: as the game has it begins
+wait 260
+log bench: as the game has it ends
+set VR_CloudWholeView 1
+wait 40
+log bench: whole view begins
+wait 260
+log bench: whole view ends
+set VR_CloudWholeView 0
+wait 40
+log bench: as the game has it begins
+wait 260
+log bench: as the game has it ends
+set VR_CloudWholeView 1
+wait 40
+log bench: whole view begins
+wait 260
+log bench: whole view ends
+set VR_CloudWholeView 0
+wait 40
+log bench: as the game has it begins
+wait 260
+log bench: as the game has it ends
+set VR_CloudWholeView 1
+wait 40
+log bench: whole view begins
+wait 260
+log bench: whole view ends
+pitch 0
+wait 20

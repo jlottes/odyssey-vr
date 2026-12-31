@@ -1,0 +1,8 @@
+# The warning when the PC is nearly out of memory it can promise, made to show without running
+# the PC dry: for this run the PC counts as nearly out below 500,000 MB left. The log gets a
+# "MEMORY LOW" line; the F11 menu's top says so in a player's words (open it and take a picture:
+# drive.ps1 key f11, drive.ps1 shot). faults_b.rig puts the real limit back and ends the run.
+log faults: the PC counts as nearly out of memory from here
+lowmem 500000
+wait 240
+log faults: a done

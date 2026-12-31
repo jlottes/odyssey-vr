@@ -1,0 +1,18 @@
+# Level 4 left on for a while, head tilted up, both eyes pictured: the log's "speed-ups, level 4" lines
+# and eyes4_L / eyes4_R (compare_eyes.py).
+log bench: settle
+wait 1300
+set VR_SpeedUps 4
+pitch 35
+wait 1500
+twin 0
+wait 3
+shot eyes4_L
+twin 1
+wait 3
+shot eyes4_R
+twin 0
+set VR_SpeedUps 0
+pitch 0
+wait 30
+log bench: done

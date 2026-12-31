@@ -1,0 +1,75 @@
+# Speed-ups level 5 through other things than a still view (26 Dec): the camera turned by the
+# mouse, the bow aimed, the eagle's view, the game's pause menu, the head turned. Pictures of both
+# eyes at each (lw1.. lw5, _L and _R); the log's "speed-ups, level 5" lines say whether anything
+# had to be put back before steps of the solid world. Start with run.ps1 -native -headset 2112x2304.
+log lwalk: begins
+set VR_SpeedUps 5
+wait 300
+twin 0
+wait 3
+shot lw1_L
+twin 1
+wait 3
+shot lw1_R
+twin 0
+mouse 6 0 150
+wait 170
+rmb 1
+wait 150
+twin 0
+wait 3
+shot lw2_L
+twin 1
+wait 3
+shot lw2_R
+twin 0
+rmb 0
+wait 80
+log lwalk: the eagle
+scan 47 1
+wait 4
+scan 47 0
+wait 400
+twin 0
+wait 3
+shot lw3_L
+twin 1
+wait 3
+shot lw3_R
+twin 0
+scan 47 1
+wait 4
+scan 47 0
+wait 300
+log lwalk: the pause menu
+scan 1 1
+wait 4
+scan 1 0
+wait 200
+twin 0
+wait 3
+shot lw4_L
+twin 1
+wait 3
+shot lw4_R
+twin 0
+scan 1 1
+wait 4
+scan 1 0
+wait 200
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot lw5_L
+twin 1
+wait 3
+shot lw5_R
+twin 0
+pitch 0
+yaw 0
+wait 600
+set VR_SpeedUps 4
+wait 60
+log lwalk: done

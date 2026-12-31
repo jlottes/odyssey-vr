@@ -1,0 +1,24 @@
+# The sea's spray, both eyes of one frame, five times, with the camera moved a little between
+# (run after load_big.ps1 -latest, the save in the surf). The log says when the two eyes' places
+# round to different grid points ("the sea's spray, frame N: ...").
+log bench: settle
+wait 700
+both
+wait 300
+mouse 12 0 10
+wait 90
+both
+wait 300
+mouse 12 0 10
+wait 90
+both
+wait 300
+mouse -40 0 10
+wait 90
+both
+wait 300
+mouse 12 4 10
+wait 90
+both
+wait 300
+log bench: done

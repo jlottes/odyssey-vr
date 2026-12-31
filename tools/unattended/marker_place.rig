@@ -1,0 +1,21 @@
+# Do object markers sit right above what they mark (30 Dec 2026)? The head straight and leaning (0.4 m
+# back, 0.1 down, 0.04 left, as worked out from a frame of the author's in which a marker stood 77 pixels
+# beside a person 61 m away). Needs a save with a marked person in view. Pictures of both eyes with
+# everything they are made of: vr_capture; of the game's eye alone: vr_capture\mk_<case>.bmp.
+twin 0
+lean 0 0 0
+wait 60
+shot mk_0
+lean -0.04 -0.1 0.4
+wait 60
+shot mk_L
+lean 0.25 0.05 -0.1
+wait 60
+shot mk_R
+lean -0.04 -0.1 0.4
+wait 500
+log markers: everything the eyes draw, leaning
+both
+wait 60
+lean 0 0 0
+log markers: done

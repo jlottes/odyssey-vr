@@ -1,0 +1,46 @@
+# 30 Dec 2026: the rows at the top that neither eye is shown, left out of the picture (VR_TrimRows). The head is turned
+# to the low sun behind the trees (a quick save of 30 Dec 18:12: yaw -80). Pictures of both eyes each way.
+log trim: begins
+yaw -80
+wait 200
+twin 0
+wait 3
+shot trimoff_L
+twin 1
+wait 3
+shot trimoff_R
+twin 0
+wait 3
+set VR_TrimRows 1
+wait 400
+twin 0
+wait 3
+shot trimon_L
+twin 1
+wait 3
+shot trimon_R
+twin 0
+wait 3
+# The pace, each way in turn (the time between "steady" and "end" over the engine frames between them).
+set VR_TrimRows 0
+wait 120
+log gain: off A steady
+wait 500
+log gain: off A end
+set VR_TrimRows 1
+wait 120
+log gain: on A steady
+wait 500
+log gain: on A end
+set VR_TrimRows 0
+wait 120
+log gain: off B steady
+wait 500
+log gain: off B end
+set VR_TrimRows 1
+wait 120
+log gain: on B steady
+wait 500
+log gain: on B end
+set VR_TrimRows 0
+log trim: done

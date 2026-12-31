@@ -1,0 +1,89 @@
+# Both eyes' pictures after each speed-up level was switched on AND THE HEAD THEN TURNED (up 35
+# degrees and 25 to the side). Reported 30 Nov: the fog broke in the other eye at level 2, and it
+# showed only when looking up; with the head still, an old copy of the fog looks right.
+# The narrower render is on. Level 1 comes after level 2, as when it was seen. eyes<name>_L / _R; compare_eyes.py reads them.
+log bench: settle
+wait 1300
+set VR_NativeWidth 1
+wait 500
+pitch 0
+yaw 0
+set VR_SpeedUps 0
+wait 300
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot eyes0_L
+twin 1
+wait 3
+shot eyes0_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+set VR_SpeedUps 2
+wait 300
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot eyes2_L
+twin 1
+wait 3
+shot eyes2_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+set VR_SpeedUps 1
+wait 300
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot eyes1after2_L
+twin 1
+wait 3
+shot eyes1after2_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+set VR_SpeedUps 0
+wait 300
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot eyes0again_L
+twin 1
+wait 3
+shot eyes0again_R
+twin 0
+wait 3
+pitch 0
+yaw 0
+set VR_SpeedUps 1
+wait 300
+pitch 35
+yaw 25
+wait 150
+twin 0
+wait 3
+shot eyes1_L
+twin 1
+wait 3
+shot eyes1_R
+twin 0
+wait 3
+set VR_SpeedUps 0
+pitch 0
+yaw 0
+set VR_NativeWidth 0
+wait 30
+log bench: done

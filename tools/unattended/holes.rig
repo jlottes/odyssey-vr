@@ -1,0 +1,33 @@
+# 10 Dec 2026: Manual Save 11 (the temple, world scale 5). Both eyes of one frame, eight
+# times, the game's camera turned a little between. For tools\analysis\eye_faults.py.
+log studs: settle
+wait 900
+both
+wait 300
+both
+wait 300
+mouse 10 0 10
+wait 120
+both
+wait 300
+mouse 10 0 10
+wait 120
+both
+wait 300
+mouse -40 0 10
+wait 120
+both
+wait 300
+mouse -10 0 10
+wait 120
+both
+wait 300
+mouse 20 -6 10
+wait 120
+both
+wait 300
+mouse 0 12 10
+wait 120
+both
+wait 300
+log studs: done

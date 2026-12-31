@@ -1,0 +1,6 @@
+# A saved set of both eyes with the head straight: the reference for tools/memory_hunt/hunt.py.
+twin 0
+lean 0 0 0
+wait 30
+both
+wait 30

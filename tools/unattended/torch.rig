@@ -1,0 +1,37 @@
+# The torch's shadows in the other eye: the shadow projections' table as the game fills it (0) and put
+# right for the other eye (1). Run with -holdKey t. torch<0|1>_L / _R in vr_capture.
+log bench: settle
+wait 900
+set VR_ShadowTablePerEye 0
+wait 90
+twin 0
+wait 3
+shot torch0_L
+twin 1
+wait 3
+shot torch0_R
+twin 0
+wait 3
+set VR_ShadowTablePerEye 1
+wait 90
+twin 0
+wait 3
+shot torch1_L
+twin 1
+wait 3
+shot torch1_R
+twin 0
+wait 3
+set VR_ShadowTablePerEye 0
+wait 90
+twin 0
+wait 3
+shot torch0again_L
+twin 1
+wait 3
+shot torch0again_R
+twin 0
+wait 3
+set VR_ShadowTablePerEye 1
+wait 30
+log bench: done

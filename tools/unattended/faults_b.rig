@@ -1,0 +1,8 @@
+# The crash handler: the real limit of the memory warning back, then the game is made to crash on
+# purpose (a write to address 0 in the mod's own code). The game closes. Read the log's last
+# lines: "[crash] UNHANDLED exception ...", "[crash] memory at that moment: ...", and "[crash]
+# wrote minidump: vrframework_crash.dmp, N KB" (or "NO minidump: ..."); look at the file's size.
+lowmem 0
+wait 120
+log faults: the crash on purpose is next
+crash

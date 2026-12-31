@@ -1,0 +1,144 @@
+# Does anything the two eyes draw into come out differently at speed-ups level 5? With the scene
+# standing still (press F3 in the game first: its photo mode), the light comparison of every twin
+# with its original ("both light": "compare: twin N ..." lines in the log, nothing kept in
+# vr_capture) five times at level 4, five times at level 5, and so on in turn, forty in all.
+log cmp: begins
+set VR_SpeedUps 4
+wait 240
+log cmp: comparison 1 at level 4
+both light
+wait 80
+log cmp: comparison 2 at level 4
+both light
+wait 80
+log cmp: comparison 3 at level 4
+both light
+wait 80
+log cmp: comparison 4 at level 4
+both light
+wait 80
+log cmp: comparison 5 at level 4
+both light
+wait 80
+set VR_SpeedUps 5
+wait 240
+log cmp: comparison 6 at level 5
+both light
+wait 80
+log cmp: comparison 7 at level 5
+both light
+wait 80
+log cmp: comparison 8 at level 5
+both light
+wait 80
+log cmp: comparison 9 at level 5
+both light
+wait 80
+log cmp: comparison 10 at level 5
+both light
+wait 80
+set VR_SpeedUps 4
+wait 240
+log cmp: comparison 11 at level 4
+both light
+wait 80
+log cmp: comparison 12 at level 4
+both light
+wait 80
+log cmp: comparison 13 at level 4
+both light
+wait 80
+log cmp: comparison 14 at level 4
+both light
+wait 80
+log cmp: comparison 15 at level 4
+both light
+wait 80
+set VR_SpeedUps 5
+wait 240
+log cmp: comparison 16 at level 5
+both light
+wait 80
+log cmp: comparison 17 at level 5
+both light
+wait 80
+log cmp: comparison 18 at level 5
+both light
+wait 80
+log cmp: comparison 19 at level 5
+both light
+wait 80
+log cmp: comparison 20 at level 5
+both light
+wait 80
+set VR_SpeedUps 4
+wait 240
+log cmp: comparison 21 at level 4
+both light
+wait 80
+log cmp: comparison 22 at level 4
+both light
+wait 80
+log cmp: comparison 23 at level 4
+both light
+wait 80
+log cmp: comparison 24 at level 4
+both light
+wait 80
+log cmp: comparison 25 at level 4
+both light
+wait 80
+set VR_SpeedUps 5
+wait 240
+log cmp: comparison 26 at level 5
+both light
+wait 80
+log cmp: comparison 27 at level 5
+both light
+wait 80
+log cmp: comparison 28 at level 5
+both light
+wait 80
+log cmp: comparison 29 at level 5
+both light
+wait 80
+log cmp: comparison 30 at level 5
+both light
+wait 80
+set VR_SpeedUps 4
+wait 240
+log cmp: comparison 31 at level 4
+both light
+wait 80
+log cmp: comparison 32 at level 4
+both light
+wait 80
+log cmp: comparison 33 at level 4
+both light
+wait 80
+log cmp: comparison 34 at level 4
+both light
+wait 80
+log cmp: comparison 35 at level 4
+both light
+wait 80
+set VR_SpeedUps 5
+wait 240
+log cmp: comparison 36 at level 5
+both light
+wait 80
+log cmp: comparison 37 at level 5
+both light
+wait 80
+log cmp: comparison 38 at level 5
+both light
+wait 80
+log cmp: comparison 39 at level 5
+both light
+wait 80
+log cmp: comparison 40 at level 5
+both light
+wait 80
+set VR_SpeedUps 4
+wait 60
+log cmp: done

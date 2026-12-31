@@ -1,0 +1,32 @@
+# The right eye very dark in the first view of a dialog (28 Dec 2026, Quick Save 4:
+# walk forward, E to talk; dark until the dialog's camera changes a few moments later).
+# Started by dialog_dark.ps1 in the frame the dialog begins. First each eye's finished picture
+# (quick, so that they are of the first view), then one comparison of everything the two eyes
+# draw into: with it the game's exposure state for each eye (the buffers of 32 bytes,
+# twincmp<n>_*_buffer_32bytes_*_a/_b.bin: a is the game's eye) and the lit scene before the
+# exposure is applied (the scene-sized pictures of format 26). The same again some seconds later,
+# after the camera has changed, for the state that looks right.
+#   vr_capture\dark_a_L / _R .bmp, dark_b_L / _R .bmp, twincmp<n>_*
+log dialog: begun
+twin 0
+wait 2
+shot dark_a_L
+twin 1
+wait 3
+shot dark_a_R
+twin 0
+wait 3
+log dialog: the comparison in the first view
+both
+wait 420
+log dialog: later
+shot dark_b_L
+twin 1
+wait 3
+shot dark_b_R
+twin 0
+wait 3
+log dialog: the comparison later
+both
+wait 30
+log dialog: done

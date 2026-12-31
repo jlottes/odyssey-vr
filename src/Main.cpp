@@ -1,6 +1,7 @@
 #include "ModConfig.h"
 #include "Framework.hpp"
 #include "dgxiProxy.h"
+#include "hooks/ShaderList.hpp"
 #include <engine/EngineTwicks.h>
 
 bool verifyLeftHandedCoordinates() {
@@ -21,6 +22,9 @@ bool verifyLeftHandedCoordinates() {
 }
 
 void InitThread(HINSTANCE hModule) {
+    // Watch shader creation from the very start (the rest of the mod starts five seconds in, after
+    // the game has made its early shaders).
+    shaderlist::install_early();
     EngineTwicks::DisableBadEffects();
     Sleep(5000);
     g_framework = std::make_unique<Framework>(hModule);

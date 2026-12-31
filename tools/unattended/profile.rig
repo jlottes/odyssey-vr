@@ -1,0 +1,9 @@
+# The time of every kind of step in the other eye's lists ("PROFILE:" lines in the log, one
+# table every 300 frames; slow while it runs).
+log profile: settle
+wait 1300
+profile 1
+wait 750
+profile 0
+wait 60
+log profile: done

@@ -1,0 +1,27 @@
+# The torch's shadows on the character seen from the front (reported 1 Dec: right on the ground, still
+# off on the character's skin). Run with -holdKey t. One turn of the camera puts the character
+# face on; both eyes' pictures of ONE frame are then saved whole (the flame flickers, so pictures
+# of different frames cannot be compared), four times: sets 1 and 3 with the game's eye's light
+# list in the other eye (as before 1 Dec), sets 2 and 4 with the other eye's own list (as shipped).
+# Pictures: vr_capture\twincmp<set>_*_final_*_a.bin / _b.bin. (Each set is about 0.65 GB.)
+log bench: settle
+wait 900
+mouse 30 0 40
+wait 90
+set VR_LightListPerEye 0
+wait 60
+both
+wait 240
+set VR_LightListPerEye 1
+wait 60
+both
+wait 240
+set VR_LightListPerEye 0
+wait 60
+both
+wait 240
+set VR_LightListPerEye 1
+wait 60
+both
+wait 240
+log bench: done

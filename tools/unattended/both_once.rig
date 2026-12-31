@@ -1,0 +1,6 @@
+# Both eyes' pictures of one frame, once (a look that nothing is obviously wrong).
+log bench: settle
+wait 900
+both
+wait 260
+log bench: done
