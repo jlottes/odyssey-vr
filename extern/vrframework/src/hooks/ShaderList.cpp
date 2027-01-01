@@ -152,7 +152,11 @@ namespace {
     // `depths_down`: set if it is the step that sorts the picture of distances into small squares, nearest
     // and farthest in each ("DownscaleMaxConsts_..."): the shared fog and clouds go by what it writes.
     const GUID k_depths_down_guid{ 0x7b1d3c52, 0x3a0e, 0x4c57, { 0x9a, 0x21, 0x55, 0x10, 0x8e, 0x4f, 0xa7, 0x10 } };
-    uint8_t read_family(const uint8_t* d, size_t size, int* sky_test = nullptr, int* cloud_view = nullptr, bool* depths_down = nullptr) {
+    // `fog_reach`: set to the input slot of the picture a step of the fog goes by for how far it has to be
+    // worked out in each small square ("..._fogMinMaxDepthTexture"), or for how far it was, kept for
+    // the next frame ("VolumeFogConvertDepthMask_DepthMaskIn"). See scenetwin's "the shared fog's reach".
+    const GUID k_fog_reach_guid{ 0x7b1d3c52, 0x3a0e, 0x4c57, { 0x9a, 0x21, 0x55, 0x10, 0x8e, 0x4f, 0xa7, 0x11 } };
+    uint8_t read_family(const uint8_t* d, size_t size, int* sky_test = nullptr, int* cloud_view = nullptr, bool* depths_down = nullptr, int* fog_reach = nullptr) {
         if (size < 32 || memcmp(d, "DXBC", 4) != 0) {
             return 0;
         }
@@ -200,6 +204,9 @@ namespace {
                 }
                 if (depths_down != nullptr && s == "DownscaleMaxConsts_MinMaxDepthOutNoSky") {
                     *depths_down = true;
+                }
+                if (fog_reach != nullptr && kind == 2 && (s.find("fogMinMaxDepthTexture") != std::string_view::npos || s == "VolumeFogConvertDepthMask_DepthMaskIn")) {
+                    *fog_reach = (int)rd32(d, base + first + k * 32 + 20);
                 }
                 if (s.rfind("VolumetricFog", 0) == 0) {
                     fog = true;
@@ -616,9 +623,9 @@ void shaderlist::note(char kind, const void* bytecode, size_t size, ID3D11Device
             }
         }
         if (kind == 'c' || kind == 'v') {
-            int sky_test = -1, cloud_view = -1;
+            int sky_test = -1, cloud_view = -1, fog_reach = -1;
             bool depths_down = false;
-            const uint8_t family = read_family((const uint8_t*)bytecode, size, &sky_test, &cloud_view, &depths_down);
+            const uint8_t family = read_family((const uint8_t*)bytecode, size, &sky_test, &cloud_view, &depths_down, &fog_reach);
             if (kind == 'c' && depths_down) {
                 const uint8_t yes = 1;
                 object->SetPrivateData(k_depths_down_guid, sizeof(yes), &yes);
@@ -628,6 +635,10 @@ void shaderlist::note(char kind, const void* bytecode, size_t size, ID3D11Device
                 if (kind == 'c' && family == 1 && sky_test >= 0 && sky_test < 128) {
                     const uint8_t slot = (uint8_t)sky_test;
                     object->SetPrivateData(k_sky_test_guid, sizeof(slot), &slot);
+                }
+                if (kind == 'c' && family == 2 && fog_reach >= 0 && fog_reach < 128) {
+                    const uint8_t slot = (uint8_t)fog_reach;
+                    object->SetPrivateData(k_fog_reach_guid, sizeof(slot), &slot);
                 }
                 if (kind == 'c' && cloud_view >= 0 && cloud_view < 14) {
                     const uint8_t slot = (uint8_t)cloud_view;
@@ -726,6 +737,15 @@ int shaderlist::sky_test_input_of(ID3D11DeviceChild* shader) {
     uint8_t slot = 0;
     UINT size = sizeof(slot);
     return SUCCEEDED(shader->GetPrivateData(k_sky_test_guid, &size, &slot)) && size == sizeof(slot) ? slot : -1;
+}
+
+int shaderlist::fog_reach_input_of(ID3D11DeviceChild* shader) {
+    if (!s_on || shader == nullptr) {
+        return -1;
+    }
+    uint8_t slot = 0;
+    UINT size = sizeof(slot);
+    return SUCCEEDED(shader->GetPrivateData(k_fog_reach_guid, &size, &slot)) && size == sizeof(slot) ? slot : -1;
 }
 
 bool shaderlist::sorts_depths(ID3D11DeviceChild* shader) {

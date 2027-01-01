@@ -109,6 +109,9 @@ namespace shaderlist {
     // For the clouds' compute shader that sorts the screen into blocks with and without sky: the
     // input slot of the depth picture it judges by; -1 for every other shader.
     int sky_test_input_of(ID3D11DeviceChild* shader);
+    // For the fog's compute shaders that go by how far there is anything to be seen in each small
+    // square: the input slot of the picture that says so; -1 for every other shader.
+    int fog_reach_input_of(ID3D11DeviceChild* shader);
     // For the clouds' compute shader that picks which pieces of their tables are worked out: the
     // slot of the constant buffer with the view volumes it picks by; -1 for every other shader.
     int cloud_view_input_of(ID3D11DeviceChild* shader);

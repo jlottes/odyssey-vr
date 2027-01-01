@@ -85,7 +85,7 @@ namespace {
                 ls >> c.a >> c.b >> c.d; // lean <right> <up> <back>: the simulated head's place, metres
             } else if (c.op == "closer") {
                 ls >> c.a; // closer <metres>: "View closer to the character", for this run only
-            } else if (c.op == "mode" || c.op == "timing" || c.op == "profile" || c.op == "twin" || c.op == "one_eye" || c.op == "fill" || c.op == "aim" || c.op == "corners") {
+            } else if (c.op == "mode" || c.op == "timing" || c.op == "profile" || c.op == "twin" || c.op == "one_eye" || c.op == "fill" || c.op == "fogboth" || c.op == "aim" || c.op == "corners") {
                 ls >> c.n; // (one_eye 1: the simulated headset's view as wide as one eye's, for measuring; see VR::sim_headset)
             } else if (c.op == "set") {
                 ls >> c.text >> c.n; // set <name in vr_config.txt> <0 or 1>
@@ -365,6 +365,10 @@ void TestRig::on_engine_frame(uint32_t engine_frame)
             // With VR_TrimColumns on: is the strip of the game's eye's distances put right for the shared fog?
             scenetwin::set_fill_depths(c.n != 0);
             spdlog::info("[Rig] the distances in the strip: {} (engine frame {})", c.n != 0 ? "put right for the shared fog" : "left as they are", engine_frame);
+        } else if (c.op == "fogboth") {
+            // With VR_FogOnce on: is the shared fog worked out as far as either eye sees?
+            scenetwin::set_fog_both_eyes(c.n != 0);
+            spdlog::info("[Rig] the shared fog reaches as far as {} (engine frame {})", c.n != 0 ? "either eye sees" : "the game's own eye sees", engine_frame);
         } else if (c.op == "aim") {
             AimMiddle::set_on(c.n != 0); // with VR_TrimRows on: what is aimed at, counted from straight ahead (AimMiddle.h)?
             spdlog::info("[Rig] what is aimed at is counted from {} (engine frame {})", c.n != 0 ? "straight ahead" : "the picture's middle, as the game has it", engine_frame);

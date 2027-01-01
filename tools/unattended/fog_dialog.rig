@@ -1,0 +1,47 @@
+# The shared fog beside near people in a dialog, the added eye's picture (reported 31 Dec: "fog missing in a blocky outline around characters", right eye).
+# Started by dialog_dark.ps1 -rig in a dialog. Three rounds: 9 a fog for each eye, 0 the fault, 1 the mend ("fogboth"). fog_dialog_report.py compares.
+log fog dialog: begun
+twin 1
+set VR_FogOnce 0
+fogboth 1
+wait 40
+shot fd_0_9
+set VR_FogOnce 1
+fogboth 0
+wait 40
+shot fd_0_0
+set VR_FogOnce 1
+fogboth 1
+wait 40
+shot fd_0_1
+set VR_FogOnce 0
+fogboth 1
+wait 40
+shot fd_1_9
+set VR_FogOnce 1
+fogboth 0
+wait 40
+shot fd_1_0
+set VR_FogOnce 1
+fogboth 1
+wait 40
+shot fd_1_1
+set VR_FogOnce 0
+fogboth 1
+wait 40
+shot fd_2_9
+set VR_FogOnce 1
+fogboth 0
+wait 40
+shot fd_2_0
+set VR_FogOnce 1
+fogboth 1
+wait 40
+shot fd_2_1
+set VR_FogOnce 1
+fogboth 1
+wait 30
+both
+wait 60
+twin 0
+log fog dialog: done

@@ -108,8 +108,8 @@ namespace {
     // drawn with its depth together with its colours, so in those columns things are missing from the
     // depth itself. The clouds were given both eyes' distances already (sky_test_for_both). For the fog,
     // it is told there that there may be something at any distance (open_depths): it is worked out all
-    // the way there. (Not filled from the other eye's: that one is made in the second list, after the
-    // fog.) The sun's glare looks into the picture of distances itself: filled before it (fill_columns). The brightness is measured
+    // the way there. (Since later that day the fog's steps are
+    // given both eyes' distances themselves: "the shared fog's reach".) The sun's glare looks into the picture of distances itself: filled before it (fill_columns). The brightness is measured
     // in the game's eye's picture only: its missing columns are filled from the other eye's just
     // before (fill_columns).
     std::atomic<bool> s_crop_columns{ false };       // asked for
@@ -148,6 +148,9 @@ namespace {
     // The clouds' own view (see cloud_view).
     std::atomic<uint32_t> s_cloud_wide{ 0 }, s_cloud_not{ 0 }, s_cloud_told{ 0 }, s_cloud_not_told{ 0 };
     std::atomic<float> s_sky_done_last{ 0.0f };
+    // The same for how far the shared fog is worked out (see "the shared fog's reach").
+    std::atomic<bool> s_fog_both{ true };
+    std::atomic<uint32_t> s_fog_both_made{ 0 }, s_fog_both_steps{ 0 }, s_fog_both_not{ 0 }, s_fog_both_same_list{ 0 }, s_fog_both_told{ 0 };
     // The sea's spray (the game's "volumetric foam") is a simulation on the graphics card: spawned,
     // moved along and aged by compute steps every frame. Repeated for the other eye it became a
     // second simulation of its own (reported 1 Dec: "the splash vfx that comes off breaking waves
@@ -830,6 +833,13 @@ namespace {
         uint32_t note_target_count{ 0 };
         uint64_t note_cs[12]{};
         uint32_t note_cs_count{ 0 };
+        // The shared fog's reach: what was put together of both eyes' in this list already (only ever
+        // compared, and the second is kept alive by s_sky_pictures).
+        struct Reach {
+            ID3D11Resource* from;
+            ID3D11ShaderResourceView* both;
+        };
+        Reach reach[3]{};
         // Unordered-access outputs selected together with the pictures to draw into.
         unsigned om_uav_start{ 0 }, om_uav_count{ 0 };
         // For the command list being recorded: twins its repeated steps use, and resources with a
@@ -8873,6 +8883,12 @@ void scenetwin::on_present(ID3D11Device* device, ID3D11DeviceContext* context, I
                 spdlog::info("[SceneTwin] the shared clouds' sky test took both eyes' depth {:.2f} times a frame ({}); times the other eye's depth picture was not ready yet: {}; times it was left to the game's eye alone, since the start: {}",
                              s_sky_done_last.load(), s_sky_both.load(std::memory_order_relaxed) ? "in use" : "switched off: VR_CloudSkyBothEyes",
                              s_sky_same_list.exchange(0, std::memory_order_relaxed), s_sky_not.load());
+                spdlog::info("[SceneTwin] the shared fog's reach, a frame: {:.2f} steps went by the farther of both eyes' distances ({}), put together {:.2f} times; times the other eye's "
+                             "were not ready yet: {}; times it was left to the game's eye alone, since the start: {}",
+                             (float)s_fog_both_steps.exchange(0, std::memory_order_relaxed) / (float)(std::max)(1u, (uint32_t)s_speed_frames),
+                             s_fog_both.load(std::memory_order_relaxed) ? "in use" : "switched off by the rig",
+                             (float)s_fog_both_made.exchange(0, std::memory_order_relaxed) / (float)(std::max)(1u, (uint32_t)s_speed_frames),
+                             s_fog_both_same_list.exchange(0, std::memory_order_relaxed), s_fog_both_not.load());
                 spdlog::info("[SceneTwin] the clouds' own view: as wide as the headset shows in {:.2f} steps a frame; left as the game has it, since the start: {}",
                              (float)s_cloud_wide.exchange(0, std::memory_order_relaxed) / (float)(std::max)(1u, (uint32_t)s_speed_frames), s_cloud_not.load());
                 if (s_centred_steps.load(std::memory_order_relaxed) != 0) {
@@ -9719,6 +9735,9 @@ void scenetwin::on_finish(ID3D11DeviceContext* context, ID3D11CommandList* list,
     }
     t->note_draws[0] = t->note_draws[1] = t->note_draws[2] = 0;
     t->note_dispatches = 0;
+    for (auto& r : t->reach) {
+        r = {};
+    }
     t->note_target_count = 0;
     t->note_cs_count = 0;
     // Finding the freeze: the marks put into the two lists while they were recorded. The steps
@@ -10667,12 +10686,28 @@ void scenetwin::after_first(ID3D11DeviceContext* context) {
 // small square, one that holds the farther of the two eyes'. The other eye's is the twin of the
 // same picture, written by our repeat of the step that makes it. Nothing else reads the picture
 // made here, and the game's input is put back after the step (after_dispatch).
+//
+// ---- the shared fog's reach (31 Dec) ----
+// The fog, worked out once for both eyes (speed-ups, level 2), had the same fault. Its volume is
+// filled, lit and added up from the eye outwards only as far as the farthest thing in each small
+// square of the picture ("fogMinMaxDepthTexture"); beyond that, what was added up last is repeated.
+// Behind a near head in the game's eye that is the fog of the first metre, and the other eye sees
+// past the head there: the far things beside it had no fog, block by block (reported 31 Dec: "in
+// dialogs, with fog missing in a blocky outline around characters ... in the right eye only"; in that
+// frame the game's eye's squares said 1.0 m where the other eye's said open sky). So the fog's steps
+// are given the farther of both eyes' distances as well. The game widens the picture by two squares
+// (twice "MinMaxBorder"), which hides the fault as long as things are not near.
+// In the columns that only one of the eyes is shown (set_crop, s_crop_columns), that eye's alone counts.
+// Several steps go by the same picture: it is put together once in each list (Track::reach).
 namespace {
     std::mutex s_sky_mtx{};
     struct SkyPicture {
+        bool fog{ false };
         uint32_t w{ 0 }, h{ 0 };
         ComPtr<ID3D11ShaderResourceView> srv{};
         ComPtr<ID3D11UnorderedAccessView> uav{};
+        int parts[4]{ -1, -1, -1, -1 }; // the columns that count, as in `columns`
+        ComPtr<ID3D11Buffer> columns{};
     };
     std::vector<SkyPicture> s_sky_pictures{};
     ComPtr<ID3D11ComputeShader> s_sky_shader{};
@@ -10685,27 +10720,36 @@ namespace {
 Texture2D<float4> game_eye : register(t0);
 Texture2D<float4> other_eye : register(t1);
 RWTexture2D<float2> both : register(u0);
+cbuffer Columns : register(b13) { int4 columns; }; // the game's eye's from, to; the other's
 [numthreads(8, 8, 1)]
 void main(uint3 id : SV_DispatchThreadID) {
     const float2 a = game_eye.Load(int3(id.xy, 0)).xy;
     const float2 b = other_eye.Load(int3(id.xy, 0)).xy;
-    both[id.xy] = float2(min(a.x, b.x), max(a.y, b.y));
+    const int x = (int)id.x;
+    const bool in_a = x >= columns.x && x < columns.y, in_b = x >= columns.z && x < columns.w;
+    both[id.xy] = in_a == in_b ? float2(min(a.x, b.x), max(a.y, b.y)) : in_a ? a : b;
 }
 )";
 
-    void sky_not(const char* why) {
+    void sky_not(const char* why, bool fog) {
+        if (fog) {
+            if (s_fog_both_not.fetch_add(1, std::memory_order_relaxed) < 6) {
+                spdlog::info("[SceneTwin] the shared fog's reach is left to the game's eye alone: {}", why);
+            }
+            return;
+        }
         if (s_sky_not.fetch_add(1, std::memory_order_relaxed) < 6) {
             spdlog::info("[SceneTwin] the shared clouds' sky test is left to the game's eye alone: {}", why);
         }
     }
 
-    // Called from before_dispatch for a clouds' step that is left to the game's own eye, with the
-    // mod's guard held. `slot`: where the step reads the depth picture it judges by.
-    void sky_test_for_both(ID3D11DeviceContext* context, Track& t, ID3D11ComputeShader* cs, int slot, ID3D11UnorderedAccessView* game_uav0) {
+    // Called from before_dispatch for a step of the clouds or of the fog that is left to the game's
+    // own eye, with the mod's guard held. `slot`: where the step reads the depth picture it judges by.
+    void sky_test_for_both(ID3D11DeviceContext* context, Track& t, ID3D11ComputeShader* cs, int slot, ID3D11UnorderedAccessView* game_uav0, bool fog) {
         ComPtr<ID3D11ShaderResourceView> game_srv{};
         context->CSGetShaderResources((UINT)slot, 1, &game_srv);
         if (game_srv == nullptr) {
-            sky_not("the step has no depth picture selected");
+            sky_not("the step has no depth picture selected", fog);
             return;
         }
         D3D11_SHADER_RESOURCE_VIEW_DESC vd{};
@@ -10717,8 +10761,20 @@ void main(uint3 id : SV_DispatchThreadID) {
             (vd.Format != DXGI_FORMAT_R32G32_FLOAT && vd.Format != DXGI_FORMAT_R16G16_FLOAT)) {
             char text[120]{};
             snprintf(text, sizeof(text), "its depth picture is of a kind not expected (view kind %d, format %d)", (int)vd.ViewDimension, (int)vd.Format);
-            sky_not(text);
+            sky_not(text, fog);
             return;
+        }
+        if (fog && !t.immediate) {
+            for (const auto& r : t.reach) {
+                if (r.from == resource.Get() && r.both != nullptr) {
+                    ID3D11ShaderResourceView* made = r.both;
+                    context->CSSetShaderResources((UINT)slot, 1, &made);
+                    t_sky_slot = slot;
+                    t_sky_keep = game_srv.Detach();
+                    s_fog_both_steps.fetch_add(1, std::memory_order_relaxed);
+                    return;
+                }
+            }
         }
         D3D11_TEXTURE2D_DESC td{};
         texture->GetDesc(&td);
@@ -10732,10 +10788,10 @@ void main(uint3 id : SV_DispatchThreadID) {
             same_list = contains(t.uses, held) && t.mode == SOLID && t.second_live;
             held->Release();
         }
-        snprintf(t_why, sizeof(t_why), "the clouds' sky test (for both eyes)");
+        snprintf(t_why, sizeof(t_why), fog ? "the shared fog's reach (for both eyes)" : "the clouds' sky test (for both eyes)");
         Link* link = link_for(context, game_srv.Get(), t, false, t_why);
         if (link == nullptr) {
-            sky_not("its depth picture has no twin for the other eye");
+            sky_not("its depth picture has no twin for the other eye", fog);
             return;
         }
         ComPtr<ID3D11ShaderResourceView> other_srv{};
@@ -10743,12 +10799,24 @@ void main(uint3 id : SV_DispatchThreadID) {
         const uint32_t twin_number = link->holder->number;
         link->Release();
         if (other_srv == nullptr) {
-            sky_not("no view on the other eye's depth picture");
+            sky_not("no view on the other eye's depth picture", fog);
             return;
         }
         ComPtr<ID3D11ShaderResourceView> both_srv{};
         ComPtr<ID3D11UnorderedAccessView> both_uav{};
         ComPtr<ID3D11ComputeShader> shader{};
+        ComPtr<ID3D11Buffer> columns{};
+        int parts[4]{ 0, (int)w, 0, (int)w };
+        if (fog && s_crop_ok.load(std::memory_order_relaxed) && speedup(scenetwin::k_shown_only)) {
+            if (s_crop_columns_now.load(std::memory_order_relaxed)) {
+                const D3D11_RECT r = crop_rect(0, w, h);
+                parts[0] = (int)r.left;
+                parts[1] = (int)r.right;
+            }
+            const D3D11_RECT r = crop_rect(1, w, h);
+            parts[2] = (int)r.left;
+            parts[3] = (int)r.right;
+        }
         {
             std::scoped_lock _{ s_sky_mtx };
             ComPtr<ID3D11Device> device{};
@@ -10765,7 +10833,7 @@ void main(uint3 id : SV_DispatchThreadID) {
             }
             shader = s_sky_shader;
             for (auto& p : s_sky_pictures) {
-                if (p.w == w && p.h == h) {
+                if (p.fog == fog && p.w == w && p.h == h) {
                     both_srv = p.srv;
                     both_uav = p.uav;
                 }
@@ -10782,6 +10850,7 @@ void main(uint3 id : SV_DispatchThreadID) {
                 d.BindFlags = D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS;
                 ComPtr<ID3D11Texture2D> made{};
                 SkyPicture p{};
+                p.fog = fog;
                 p.w = w;
                 p.h = h;
                 if (SUCCEEDED(device->CreateTexture2D(&d, nullptr, &made)) && SUCCEEDED(device->CreateShaderResourceView(made.Get(), nullptr, &p.srv)) &&
@@ -10791,9 +10860,27 @@ void main(uint3 id : SV_DispatchThreadID) {
                     s_sky_pictures.push_back(p);
                 }
             }
+            for (auto& p : s_sky_pictures) {
+                if (both_srv == nullptr || p.srv != both_srv) {
+                    continue;
+                }
+                if (p.columns == nullptr || memcmp(p.parts, parts, sizeof(parts)) != 0) {
+                    // (A new one rather than a changed one: lists recorded before this may still use the old.)
+                    D3D11_BUFFER_DESC bd{};
+                    bd.ByteWidth = sizeof(parts);
+                    bd.Usage = D3D11_USAGE_IMMUTABLE;
+                    bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+                    const D3D11_SUBRESOURCE_DATA data{ parts, 0, 0 };
+                    p.columns.Reset();
+                    if (SUCCEEDED(device->CreateBuffer(&bd, &data, &p.columns))) {
+                        memcpy(p.parts, parts, sizeof(parts));
+                    }
+                }
+                columns = p.columns;
+            }
         }
-        if (shader == nullptr || both_srv == nullptr) {
-            sky_not("the mod's own shader or picture for it could not be made");
+        if (shader == nullptr || both_srv == nullptr || columns == nullptr) {
+            sky_not("the mod's own shader or picture for it could not be made", fog);
             return;
         }
         // Our own small step, on the game's context, just before the game's: everything it sets is
@@ -10804,6 +10891,10 @@ void main(uint3 id : SV_DispatchThreadID) {
         context->CSGetShader(&game_cs, instances, &instance_count);
         ID3D11ShaderResourceView* game_in[2]{};
         context->CSGetShaderResources(0, 2, game_in);
+        ComPtr<ID3D11Buffer> game_columns{};
+        context->CSGetConstantBuffers(13, 1, &game_columns);
+        ID3D11Buffer* ours = columns.Get();
+        context->CSSetConstantBuffers(13, 1, &ours);
         const UINT keep = 0xFFFFFFFF; // (hidden counters are left as they are)
         ID3D11ShaderResourceView* in[2]{ game_srv.Get(), other_srv.Get() };
         context->CSSetShader(shader.Get(), nullptr, 0);
@@ -10813,6 +10904,8 @@ void main(uint3 id : SV_DispatchThreadID) {
         context->Dispatch((w + 7) / 8, (h + 7) / 8, 1);
         context->CSSetUnorderedAccessViews(0, 1, &game_uav0, &keep);
         context->CSSetShaderResources(0, 2, game_in);
+        ours = game_columns.Get();
+        context->CSSetConstantBuffers(13, 1, &ours);
         context->CSSetShader(game_cs.Get(), instance_count != 0 ? instances : nullptr, instance_count);
         for (UINT i = 0; i < instance_count && i < 256; ++i) {
             if (instances[i] != nullptr) instances[i]->Release();
@@ -10825,6 +10918,30 @@ void main(uint3 id : SV_DispatchThreadID) {
         context->CSSetShaderResources((UINT)slot, 1, &both);
         t_sky_slot = slot;
         t_sky_keep = game_srv.Detach();
+        if (fog) {
+            Track::Reach* free = &t.reach[0];
+            for (auto& r : t.reach) {
+                if (r.both == both) {
+                    r = {}; // (this picture held another one's distances until now)
+                }
+                if (r.both == nullptr) {
+                    free = &r;
+                }
+            }
+            *free = { resource.Get(), both };
+            s_fog_both_steps.fetch_add(1, std::memory_order_relaxed);
+            s_fog_both_made.fetch_add(1, std::memory_order_relaxed);
+            if (same_list) {
+                s_fog_both_same_list.fetch_add(1, std::memory_order_relaxed);
+            }
+            if (s_fog_both_told.fetch_add(1, std::memory_order_relaxed) < 6) {
+                spdlog::info("[SceneTwin] the shared fog's reach (compute shader {:016x}, distances {}x{} format {} at input {}): given the farther of both eyes'; the other eye's is twin {}, {}; "
+                             "columns that count: {}-{} of the game's eye's, {}-{} of the other's",
+                             (unsigned long long)shaderlist::hash_of(cs), w, h, (int)vd.Format, slot, twin_number,
+                             same_list ? "NOT ready yet (made by this list's second, later-played half)" : "ready", parts[0], parts[1], parts[2], parts[3]);
+            }
+            return;
+        }
         s_sky_done.fetch_add(1, std::memory_order_relaxed);
         if (same_list) {
             s_sky_same_list.fetch_add(1, std::memory_order_relaxed);
@@ -11136,6 +11253,12 @@ void scenetwin::set_cloud_sky_both_eyes(bool on) {
     }
 }
 
+void scenetwin::set_fog_both_eyes(bool on) {
+    if (s_fog_both.exchange(on) != on) {
+        spdlog::info("[SceneTwin] the shared fog: worked out {}", on ? "as far as either eye sees" : "only as far as the game's own eye sees (as before 31 Dec)");
+    }
+}
+
 scenetwin::Step* scenetwin::before_dispatch(ID3D11DeviceContext* context) {
     if (!s_enabled.load(std::memory_order_relaxed) || t_inside) {
         return nullptr;
@@ -11223,13 +11346,18 @@ scenetwin::Step* scenetwin::before_dispatch(ID3D11DeviceContext* context) {
             (sun ? s_shared_sun : s_shared_steps[family]).fetch_add(1, std::memory_order_relaxed);
             if (family == 2) {
                 note_fog_reads(context);
+                if (s_fog_both.load(std::memory_order_relaxed) && s_stereo.load(std::memory_order_relaxed)) {
+                    if (const int slot = shaderlist::fog_reach_input_of(cs.Get()); slot >= 0) {
+                        sky_test_for_both(context, *t, cs.Get(), slot, s.uav[0], true);
+                    }
+                }
             }
             if (sun && s_fill_depths.load(std::memory_order_relaxed)) {
                 fill_columns(context, *t, stage_use(context, ST_CS), true);
             }
             if (family == 1 && s_sky_both.load(std::memory_order_relaxed) && s_stereo.load(std::memory_order_relaxed)) {
                 if (const int slot = shaderlist::sky_test_input_of(cs.Get()); slot >= 0) {
-                    sky_test_for_both(context, *t, cs.Get(), slot, s.uav[0]);
+                    sky_test_for_both(context, *t, cs.Get(), slot, s.uav[0], false);
                 }
             }
             release_step(s);

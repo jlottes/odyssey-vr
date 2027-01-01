@@ -116,6 +116,8 @@ namespace scenetwin {
     void set_crop_columns(bool on);
     // (The rig only, for comparing: off, the shared fog and the sun's glare go by the game's eye's distances as they are.)
     void set_fill_depths(bool on);
+    // (The rig only, "fogboth 0|1", for comparing: off, the shared fog is worked out only as far as the game's own eye sees, as before 31 Dec.)
+    void set_fog_both_eyes(bool on);
     // The corners of each eye's picture that the headset's lenses hide (31 Dec, VR_LeaveOutCorners). As
     // triangles, two numbers a point, -1 to 1 across the picture and up it: the game's own eye (without its two inner
     // corners: the other eye looks through them, and the fog is worked out once from the game's eye), the other.

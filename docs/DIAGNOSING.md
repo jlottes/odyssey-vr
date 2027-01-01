@@ -414,6 +414,13 @@ there, placed with a matrix that takes the view to be centred. The log must say 
 the distances under water is put right too` after the first dive (31 Dec 2026; `k_centred` in
 `ShaderList.cpp`, `note_centred_drawing` in `SceneTwin.cpp`).
 
+**Fog missing in a blocky outline beside something near** (people in a dialog), right eye only, gone when
+"Work out the fog once for both eyes" is unticked. The shared fog is worked out only as far as the
+farthest thing in each small square, and the game's own eye has the near thing there. The log must say
+`the shared fog's reach, a frame: ... steps went by the farther of both eyes' distances (in use)`, more than
+0 steps, and 0 for "not ready yet" (31 Dec 2026; "the shared fog's reach" in `SceneTwin.cpp`; rig: `fogboth 0|1`).
+The clouds' version of it: black blocks of sky (`the shared clouds' sky test`).
+
 **The closer view does not hold, or markers come loose.** `[GameCamera]` lines: the game's
 camera settings are found by scanning memory after a save is loaded; "Look again" under *Camera
 and aiming* repeats it. Until they are found the picture is moved instead.
